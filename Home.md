@@ -1,0 +1,1 @@
+Welcome to the Genome_Analysis_1MB462! The goal of the project is to reproduce the results of Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”, by Thrash et al.. Basic Analysis mentioned in the student manual will be performed & followed by extra analyses. See detailed descriptions in further files.
