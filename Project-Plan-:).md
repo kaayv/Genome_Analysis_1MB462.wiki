@@ -11,6 +11,4 @@ The project in hand is an attempt to reproduce the metagenomic analysis performe
 * Analysis of activity of different bins.
 
 ## Workflow to be followed
-| Weeks| Steps | Analysis | Software | Running Time | Data in | Data out|
-| --- | --- |
-| 1 | 1 | 
+ 
