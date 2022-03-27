@@ -11,5 +11,8 @@ The project in hand is an attempt to reproduce the metagenomic analysis performe
 * Analysis of activity of different bins.
 
 ## Workflow to be followed
-| Week | Step | Analysis | Software | Running Time | Data in | Data out |
-|:---: | :--: | :------: | :------: | :----------: | :-----: | :------: |
+| Week | Step | Analysis | Type | Software | Running Time | Data in | Data out |
+|:---: | :--: | :------: | :---:| :------: | :----------: | :-----: | :------: |
+| 1 | 1 |Reads quality Control | Illumina | FastQC | ~15 minutes | fastq | HTML report|
+| 1 | 2 | Trimming | | Trimmomatic | ~15 minutes | fastq | fastq |
+| 1 | 4 | Metagenome assembly | Metagenomics | Megahit | fastq | fastq |
