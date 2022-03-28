@@ -25,6 +25,15 @@ The project in hand is an attempt to reproduce the metagenomic analysis performe
 | | 7 | Functional annotation | Prokaryotic Genome | [Prokka](https://github.com/tseemann/prokka#invoking-prokka)  | ~1 hour(2 cores) | fasta | Annotations in GFF3 format + other standards-compliant output files |
 | | 8 | Annotation | Prokaryotic Genome | [EggNOG mapper](http://eggnog-mapper.embl.de/) | ~ 1 hour | gzip | Multiple file types |
 | | 9 |  Basic phylogenetic placement to bins | Phylogenetic analysis | [PhyloPhlan](https://github.com/biobakery/phylophlan/wiki) | ~6 hours(2 cores) | genome file + multifasta (.faa) | Newick tree file + PhyloXML file |
+ ## Extra analyses:
+
+* Abundance of different organisms/bins.
+* Refine taxonomic ID of assembled genomes.
+* Metabolic pathway reconstructions for chosen bins
+* Analysis of expression data of chosen gene groups (i.e: respiratory genes, genes involved in carbohydrate metabolism, etc).
+* Comparisons across bins (pathways, expression certain genes groups, etc).
+* Comparative genomics of bins
+* Ortholog gene clustering of bins
 
 ## Data Organisation
 
