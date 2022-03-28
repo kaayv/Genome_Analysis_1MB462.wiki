@@ -1,5 +1,5 @@
 # Project Plan
-The project in hand is an attempt to reproduce the metagenomic analysis performed by Thrash et al (2017): Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone” (https://journals.asm.org/doi/10.1128/mBio.01017-17)
+The project in hand is an attempt to reproduce the metagenomic analysis performed by Thrash et al (2017): [Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”](https://journals.asm.org/doi/10.1128/mBio.01017-17) 
 
 ## Background Information & Sample Information
 
@@ -16,7 +16,7 @@ The project in hand is an attempt to reproduce the metagenomic analysis performe
 ## Workflow 
 | Week | Step | Analysis | Type | Software | Running Time & computation requirements | Data in | Data out |
 |:---: | :--: | :------: | :---:| :------: | :----------: | :-----: | :------: |
-| 1 | 1 |Reads quality Control | Illumina | FastQC | ~15 minutes | fastq | HTML report|
+| 1 | 1 |Reads quality Control | Illumina | [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)| ~15 minutes | fastq | HTML report|
 | 1 | 2 | Trimming | | Trimmomatic| ~15 minutes | fastq | fastq |
 | 1 | 3 | Metagenome assembly | Metagenomics | Megahit | ~6 hours (2 cores) | fastq | fastq |
 | 2 | 4 | Binning | Metagenomics | Metabat | <30 min (2 cores) | fastq | fastq |
