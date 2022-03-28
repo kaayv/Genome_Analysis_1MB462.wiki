@@ -18,5 +18,7 @@ The project in hand is an attempt to reproduce the metagenomic analysis performe
 | 1 | 3 | Metagenome assembly | Metagenomics | Megahit | ~6 hours (2 cores) | fastq | fastq |
 | 2 | 4 | Binning | Metagenomics | Metabat | <30 min (2 cores) | fastq | fastq |
 | 2 | 5 | Quality check of assembly and bins | Fasta sequence analysis | CheckM,Quast | 2 hours(2 cores) | fasta | report files|
-| | 6 | Functional annotation | Prokaryotic Genome | Prokka & EggNOG mapper | ~1 hour(2 cores) | fasta | Annotations in GFF3 format + other standards-compliant output files |
-| | 7 |  Basic phylogenetic placement to bins | Phylogenetic analysis | PhyloPhlan |
+| | 6 | Functional annotation | Prokaryotic Genome | Prokka  | ~1 hour(2 cores) | fasta | Annotations in GFF3 format + other standards-compliant output files |
+| | 8 | Annotation | Prokaryotic Genome | EggNOG mapper | ~ 1 hour | gzip | Multiple file types |
+| | 9 |  Basic phylogenetic placement to bins | Phylogenetic analysis | PhyloPhlan | ~6 hours(2 cores) | genome file + multifasta (.faa) | Newick tree file + PhyloXML file |
+| | 10 | Mapping/Aligner | (DNA &) Bacterial RNA | BWA | ~ 4-6 hours (2 cores) | fasta/fastq | Alignment in SAM format |
