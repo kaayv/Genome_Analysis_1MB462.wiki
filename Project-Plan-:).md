@@ -1,7 +1,7 @@
 # Project Plan
 The project in hand is an attempt to reproduce the metagenomic analysis performed by Thrash et al (2017): Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone” (https://journals.asm.org/doi/10.1128/mBio.01017-17)
 
-## Background Information
+## Background Information & Sample Information
 
 
 ## Basic analyses:
@@ -27,3 +27,5 @@ The project in hand is an attempt to reproduce the metagenomic analysis performe
 | | 9 |  Basic phylogenetic placement to bins | Phylogenetic analysis | PhyloPhlan | ~6 hours(2 cores) | genome file + multifasta (.faa) | Newick tree file + PhyloXML file |
 
 ## Data Organisation
+
+## Weekly Task decomposition & Checklist
