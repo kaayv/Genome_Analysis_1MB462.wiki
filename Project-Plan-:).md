@@ -16,7 +16,7 @@ The project in hand is an attempt to reproduce the metagenomic analysis performe
 ## Workflow 
 | Week | Step | Analysis | Type | Software | Running Time & computation requirements | Data in | Data out |
 |:---: | :--: | :------: | :---:| :------: | :----------: | :-----: | :------: |
-| 1 | 1 |Reads quality Control | Illumina | [FastQC](https://www.bioinformatic s.babraham.ac.uk/project s/fastqc/)| ~15 minutes | fastq | HTML report|
+| 1 | 1 |Reads quality Control | Illumina | FastQC | ~15 minutes | fastq | HTML report|
 | 1 | 2 | Trimming | | Trimmomatic| ~15 minutes | fastq | fastq |
 | 1 | 3 | Metagenome assembly | Metagenomics | Megahit | ~6 hours (2 cores) | fastq | fastq |
 | 2 | 4 | Binning | Metagenomics | Metabat | <30 min (2 cores) | fastq | fastq |
