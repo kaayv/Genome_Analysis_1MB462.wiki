@@ -17,14 +17,14 @@ The project in hand is an attempt to reproduce the metagenomic analysis performe
 | Week | Step | Analysis | Type | Software | Running Time & computation requirements | Data in | Data out |
 |:---: | :--: | :------: | :---:| :------: | :----------: | :-----: | :------: |
 | 1 | 1 |Reads quality Control | Illumina | [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)| ~15 minutes | fastq | HTML report|
-| 1 | 2 | Trimming | | Trimmomatic| ~15 minutes | fastq | fastq |
-| 1 | 3 | Metagenome assembly | Metagenomics | Megahit | ~6 hours (2 cores) | fastq | fastq |
-| 2 | 4 | Binning | Metagenomics | Metabat | <30 min (2 cores) | fastq | fastq |
-| 2 | 5 | Quality check of assembly and bins | Fasta sequence analysis | CheckM,Quast | 2 hours(2 cores) | fasta | report files|
-| | 6 | Mapping/Aligner | (DNA &) Bacterial RNA | BWA | ~ 4-6 hours (2 cores) | fasta/fastq | Alignment in SAM format |
-| | 7 | Functional annotation | Prokaryotic Genome | Prokka  | ~1 hour(2 cores) | fasta | Annotations in GFF3 format + other standards-compliant output files |
-| | 8 | Annotation | Prokaryotic Genome | EggNOG mapper | ~ 1 hour | gzip | Multiple file types |
-| | 9 |  Basic phylogenetic placement to bins | Phylogenetic analysis | PhyloPhlan | ~6 hours(2 cores) | genome file + multifasta (.faa) | Newick tree file + PhyloXML file |
+| 1 | 2 | Trimming | | [Trimmomatic](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)| ~15 minutes | fastq | fastq |
+| 1 | 3 | Metagenome assembly | Metagenomics | [Megahit](https://github.com/voutcn/megahit)| ~6 hours (2 cores) | fastq | fastq |
+| 2 | 4 | Binning | Metagenomics | [Metabat](https://bitbucket.org/berkeleylab/metabat/wiki/Home) | <30 min (2 cores) | fastq | fastq |
+| 2 | 5 | Quality check of assembly and bins | Fasta sequence analysis | [CheckM](https://github.com/Ecogenomics/CheckM/wiki/Quick-Start),[Quast](http://quast.sourceforge.net/docs/manual.html) | 2 hours(2 cores) | fasta | report files|
+| | 6 | Mapping/Aligner | (DNA &) Bacterial RNA | [BWA](http://bio-bwa.sourceforge.net/bwa.shtml) | ~ 4-6 hours (2 cores) | fasta/fastq | Alignment in SAM format |
+| | 7 | Functional annotation | Prokaryotic Genome | [Prokka](https://github.com/tseemann/prokka#invoking-prokka)  | ~1 hour(2 cores) | fasta | Annotations in GFF3 format + other standards-compliant output files |
+| | 8 | Annotation | Prokaryotic Genome | [EggNOG mapper](http://eggnog-mapper.embl.de/) | ~ 1 hour | gzip | Multiple file types |
+| | 9 |  Basic phylogenetic placement to bins | Phylogenetic analysis | [PhyloPhlan](https://github.com/biobakery/phylophlan/wiki) | ~6 hours(2 cores) | genome file + multifasta (.faa) | Newick tree file + PhyloXML file |
 
 ## Data Organisation
 
