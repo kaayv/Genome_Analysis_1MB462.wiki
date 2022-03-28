@@ -1,6 +1,9 @@
 # Project Plan
 The project in hand is an attempt to reproduce the metagenomic analysis performed by Thrash et al (2017): Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone” (https://journals.asm.org/doi/10.1128/mBio.01017-17)
 
+## Background Information
+
+
 ## Basic analyses:
 * Metagenome assembly.
 * Binning.
@@ -14,7 +17,7 @@ The project in hand is an attempt to reproduce the metagenomic analysis performe
 | Week | Step | Analysis | Type | Software | Running Time & computation requirements | Data in | Data out |
 |:---: | :--: | :------: | :---:| :------: | :----------: | :-----: | :------: |
 | 1 | 1 |Reads quality Control | Illumina | FastQC | ~15 minutes | fastq | HTML report|
-| 1 | 2 | Trimming | | Trimmomatic | ~15 minutes | fastq | fastq |
+| 1 | 2 | Trimming | | Trimmomatic| ~15 minutes | fastq | fastq |
 | 1 | 3 | Metagenome assembly | Metagenomics | Megahit | ~6 hours (2 cores) | fastq | fastq |
 | 2 | 4 | Binning | Metagenomics | Metabat | <30 min (2 cores) | fastq | fastq |
 | 2 | 5 | Quality check of assembly and bins | Fasta sequence analysis | CheckM,Quast | 2 hours(2 cores) | fasta | report files|
@@ -22,3 +25,5 @@ The project in hand is an attempt to reproduce the metagenomic analysis performe
 | | 7 | Functional annotation | Prokaryotic Genome | Prokka  | ~1 hour(2 cores) | fasta | Annotations in GFF3 format + other standards-compliant output files |
 | | 8 | Annotation | Prokaryotic Genome | EggNOG mapper | ~ 1 hour | gzip | Multiple file types |
 | | 9 |  Basic phylogenetic placement to bins | Phylogenetic analysis | PhyloPhlan | ~6 hours(2 cores) | genome file + multifasta (.faa) | Newick tree file + PhyloXML file |
+
+## Data Organisation
