@@ -10,7 +10,7 @@ The project in hand is an attempt to reproduce the metagenomic analysis performe
 * Reads preprocessing: trimming + quality check
 * Analysis of activity of different bins.
 
-## Workflow to be followed
+## Workflow 
 | Week | Step | Analysis | Type | Software | Running Time & computation requirements | Data in | Data out |
 |:---: | :--: | :------: | :---:| :------: | :----------: | :-----: | :------: |
 | 1 | 1 |Reads quality Control | Illumina | FastQC | ~15 minutes | fastq | HTML report|
