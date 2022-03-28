@@ -1,8 +1,9 @@
 # Project Plan
 The project in hand is an attempt to reproduce the metagenomic analysis performed by Thrash et al (2017): [Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico “Dead Zone”](https://journals.asm.org/doi/10.1128/mBio.01017-17) 
 
-## Background Information & Sample Information
 
+## Background Information & Sample Information
+Marine regions that have seasonal to long-term low dissolved oxygen(DO) concentrations, sometimes called “dead zones,” are increasing in number and severity around the globe with deleterious effects on ecology and economics. This study focuses on the "Dead zone" in the continental shelf of the northern Gulf of Mexico (nGOM). Cosmopolitan bacterioplankton lineages that have eluded cultivation whose metabolic roles, which ended up in the sea, is unknown. This study hence analyses the metagenomic & metatranscriptomic profile of the dead vs live zones. The paper looked at 6 sites 6 samples with a range of oxic profiles (D1, D2, D3, E2, E2A, E4), whereas this project will only investigate samples from sites D1 and D3. These samples are take from different oxic concentration environments. 
 
 ## Basic analyses:
 * Metagenome assembly.
@@ -12,6 +13,7 @@ The project in hand is an attempt to reproduce the metagenomic analysis performe
 * Basic phylogenetic placement of bins
 * Reads preprocessing: trimming + quality check
 * Analysis of activity of different bins.
+
 
 ## Workflow 
 | Week | Step | Analysis | Type | Software | Running Time & computation requirements | Data in | Data out |
@@ -25,8 +27,9 @@ The project in hand is an attempt to reproduce the metagenomic analysis performe
 | | 7 | Functional annotation | Prokaryotic Genome | [Prokka](https://github.com/tseemann/prokka#invoking-prokka)  | ~1 hour(2 cores) | fasta | Annotations in GFF3 format + other standards-compliant output files |
 | | 8 | Annotation | Prokaryotic Genome | [EggNOG mapper](http://eggnog-mapper.embl.de/) | ~ 1 hour | gzip | Multiple file types |
 | | 9 |  Basic phylogenetic placement to bins | Phylogenetic analysis | [PhyloPhlan](https://github.com/biobakery/phylophlan/wiki) | ~6 hours(2 cores) | genome file + multifasta (.faa) | Newick tree file + PhyloXML file |
- ## Extra analyses:
 
+
+## Extra analyses:
 * Abundance of different organisms/bins.
 * Refine taxonomic ID of assembled genomes.
 * Metabolic pathway reconstructions for chosen bins
@@ -35,6 +38,9 @@ The project in hand is an attempt to reproduce the metagenomic analysis performe
 * Comparative genomics of bins
 * Ortholog gene clustering of bins
 
+
 ## Data Organisation
 
+
 ## Weekly Task decomposition & Checklist
+
