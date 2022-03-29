@@ -21,7 +21,7 @@ Marine regions that have seasonal to long-term low dissolved oxygen(DO) concentr
 | 1 | 1 |Reads quality Control | Illumina | [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)| ~15 minutes | fastq | HTML report|
 | 1 | 2 | Trimming | | [Trimmomatic](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)| ~15 minutes | fastq | fastq |
 | 2 | 3 | Metagenome assembly | Metagenomics | [Megahit](https://github.com/voutcn/megahit)| ~6 hours (2 cores) | fastq | fastq |
-| 2 | 4 | Binning | Metagenomics | [Metabat](https://bitbucket.org/berkeleylab/metabat/wiki/Home) | <30 min (2 cores) | fastq | fastq |
+| 2 | 4 | Binning | Metagenomics | [Metabat](https://bitbucket.org/berkeleylab/metabat/wiki/Home) | <30 min (2 cores) | fasta | fasta |
 | 3 | 5 | Quality check of assembly and bins | Fasta sequence analysis | [CheckM](https://github.com/Ecogenomics/CheckM/wiki/Quick-Start),[Quast](http://quast.sourceforge.net/docs/manual.html) | 2 hours(2 cores) | fasta | report files|
 | 3 | 6 | Mapping/Aligner | (DNA &) Bacterial RNA | [BWA](http://bio-bwa.sourceforge.net/bwa.shtml) | ~ 4-6 hours (2 cores) | fasta/fastq | Alignment in SAM format |
 | 4 | 7 | Functional annotation | Prokaryotic Genome | [Prokka](https://github.com/tseemann/prokka#invoking-prokka)  | ~1 hour(2 cores) | fasta | Annotations in GFF3 format + other standards-compliant output files |
