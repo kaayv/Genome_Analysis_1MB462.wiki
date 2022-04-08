@@ -45,8 +45,8 @@ The data is currently organized under the following main folders, **Data, Script
 
 
 ## Weekly Task decomposition & Checklist
-[x] **Week 1** - Project plan, Trimming(Trimmomatic) & Quality Analysis(FastQC, MultiQC)
-[ ] **Week 2** - Metagenome assembly(Megahit), Binning(Metabat)
-[ ] **Week 3** - Quality check of assembly and bins(CheckM), Mapping/Aligner(BWA)
-[ ] **Week 4** - Functional annotation(Prokka) 
-[ ] **Week 5** - Annotation(EggNOG mapper)
+- [x] **Week 1** - Project plan, Trimming(Trimmomatic) & Quality Analysis(FastQC, MultiQC)
+- [ ] **Week 2** - Metagenome assembly(Megahit), Binning(Metabat)
+- [ ] **Week 3** - Quality check of assembly and bins(CheckM), Mapping/Aligner(BWA)
+- [ ] **Week 4** - Functional annotation(Prokka) 
+- [ ] **Week 5** - Annotation(EggNOG mapper)
