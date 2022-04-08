@@ -16,3 +16,4 @@ supported, and are identified by use of ".gz" or ".bz2" file extensions.
 -SLIDINGWINDOW: Sliding window trimming approach, based on window size and average quality required.
 
 -MINLEN: Removes reads that falls below the specified minimum length.
+
