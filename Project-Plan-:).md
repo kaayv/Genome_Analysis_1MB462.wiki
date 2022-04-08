@@ -39,8 +39,7 @@ Marine regions that have seasonal to long-term low dissolved oxygen(DO) concentr
 * Ortholog gene clustering of bins
 
 
-## Data Organisation
-TBA
-
+## Data Organization
+The data is currently organized under the following main folders, **Data, Scripts, Results & Slurm Outputs**. The Data folder contains **fastqc, metadata.csv,  raw_data & RNA_trimmed_files**(so far). The **Codes** folder contains all the scripts run for all the analyses run. The **Results** folder has the FASTQC results obtained. Finally, the **Slurm Outputs** contains all the slurm file outputs renamed according to the analyses run.
 ## Weekly Task decomposition & Checklist
-TBA
+
