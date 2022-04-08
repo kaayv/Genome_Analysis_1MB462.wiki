@@ -20,13 +20,14 @@ Marine regions that have seasonal to long-term low dissolved oxygen(DO) concentr
 |:---: | :--: | :------: | :---:| :------: | :----------: | :-----: | :------: |
 | 1 | 1 |Reads quality Control | Illumina | [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)| ~15 minutes | fastq | HTML report|
 | 1 | 2 | Trimming | | [Trimmomatic](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)| ~15 minutes | fastq | fastq |
-| 2 | 3 | Metagenome assembly | Metagenomics | [Megahit](https://github.com/voutcn/megahit)| ~6 hours (2 cores) | fastq | fastq |
-| 2 | 4 | Binning | Metagenomics | [Metabat](https://bitbucket.org/berkeleylab/metabat/wiki/Home) | <30 min (2 cores) | fasta | fasta |
-| 3 | 5 | Quality check of assembly and bins | Fasta sequence analysis | [CheckM](https://github.com/Ecogenomics/CheckM/wiki/Quick-Start),[Quast](http://quast.sourceforge.net/docs/manual.html) | 2 hours(2 cores) | fasta | report files|
-| 3 | 6 | Mapping/Aligner | (DNA &) Bacterial RNA | [BWA](http://bio-bwa.sourceforge.net/bwa.shtml) | ~ 4-6 hours (2 cores) | fasta/fastq | Alignment in SAM format |
-| 4 | 7 | Functional annotation | Prokaryotic Genome | [Prokka](https://github.com/tseemann/prokka#invoking-prokka)  | ~1 hour(2 cores) | fasta | Annotations in GFF3 format + other standards-compliant output files |
-| 5 | 8 | Annotation | Prokaryotic Genome | [EggNOG mapper](http://eggnog-mapper.embl.de/) | ~ 1 hour | gzip | Multiple file types |
-| 6 | 9 |  Basic phylogenetic placement to bins | Phylogenetic analysis | [PhyloPhlan](https://github.com/biobakery/phylophlan/wiki) | ~6 hours(2 cores) | genome file + multifasta (.faa) | Newick tree file + PhyloXML file |
+| 1 | 3 | Reads quality Analyses | MultiQC | 
+| 2 | 4 | Metagenome assembly | Metagenomics | [Megahit](https://github.com/voutcn/megahit)| ~6 hours (2 cores) | fastq | fastq |
+| 2 | 5 | Binning | Metagenomics | [Metabat](https://bitbucket.org/berkeleylab/metabat/wiki/Home) | <30 min (2 cores) | fasta | fasta |
+| 3 | 6 | Quality check of assembly and bins | Fasta sequence analysis | [CheckM](https://github.com/Ecogenomics/CheckM/wiki/Quick-Start),[Quast](http://quast.sourceforge.net/docs/manual.html) | 2 hours(2 cores) | fasta | report files|
+| 3 | 7 | Mapping/Aligner | (DNA &) Bacterial RNA | [BWA](http://bio-bwa.sourceforge.net/bwa.shtml) | ~ 4-6 hours (2 cores) | fasta/fastq | Alignment in SAM format |
+| 4 | 8 | Functional annotation | Prokaryotic Genome | [Prokka](https://github.com/tseemann/prokka#invoking-prokka)  | ~1 hour(2 cores) | fasta | Annotations in GFF3 format + other standards-compliant output files |
+| 5 | 9 | Annotation | Prokaryotic Genome | [EggNOG mapper](http://eggnog-mapper.embl.de/) | ~ 1 hour | gzip | Multiple file types |
+| 6 | 10 |  Basic phylogenetic placement to bins | Phylogenetic analysis | [PhyloPhlan](https://github.com/biobakery/phylophlan/wiki) | ~6 hours(2 cores) | genome file + multifasta (.faa) | Newick tree file + PhyloXML file |
 
 
 ## Extra analyses:
@@ -40,6 +41,12 @@ Marine regions that have seasonal to long-term low dissolved oxygen(DO) concentr
 
 
 ## Data Organization
-The data is currently organized under the following main folders, **Data, Scripts, Results & Slurm Outputs**. The Data folder contains **fastqc, metadata.csv,  raw_data & RNA_trimmed_files**(so far). The **Codes** folder contains all the scripts run for all the analyses run. The **Results** folder has the FASTQC results obtained. Finally, the **Slurm Outputs** contains all the slurm file outputs renamed according to the analyses run.
-## Weekly Task decomposition & Checklist
+The data is currently organized under the following main folders, **Data, Scripts, Results & Slurm Outputs**. The Data folder contains **fastqc, metadata.csv,  raw_data & RNA_trimmed_files**(so far). The **Codes** folder contains all the scripts run for all the analyses run. The **Results** folder has the FASTQC results obtained. Finally, the **Slurm Outputs** contains all the slurm file outputs renamed according to the analyses run. (the tree structure will be updated soon).
 
+
+## Weekly Task decomposition & Checklist
+[x] **Week 1** - Project plan, Trimming(Trimmomatic) & Quality Analysis(FastQC, MultiQC)
+[ ] **Week 2** - Metagenome assembly(Megahit), Binning(Metabat)
+[ ] **Week 3** - Quality check of assembly and bins(CheckM), Mapping/Aligner(BWA)
+[ ] **Week 4** - Functional annotation(Prokka) 
+[ ] **Week 5** - Annotation(EggNOG mapper)
