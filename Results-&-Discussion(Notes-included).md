@@ -17,3 +17,20 @@ supported, and are identified by use of ".gz" or ".bz2" file extensions.
 
 -MINLEN: Removes reads that falls below the specified minimum length.
 
+To solve:
+- How many reads have been discarded after trimming?
+- How can this affect your future analyses and results?
+- How is the quality of your data after trimming?
+- What do the LEADING, TRAILING and SLIDINGWINDOW options do?
+
+## FastQC 
+FastQC aims to provide a simple way to check the quality of short reads coming from high throughput sequencing pipelines. It performs a modular set of analyses to generate a report that you can use to have a quick impression of whether your data have any problems of which you should be aware before doing any further analysis.
+
+To solve:
+- What is the structure of a FASTQ file?
+- How is the quality of the data stored in the FASTQ files? How are paired reads identified?
+- How is the quality of your data?
+- What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?
+
+## MEGAHIT
+MEGAHIT is an ultra-fast and memory-efficient NGS assembler. It is optimized for metagenomes, but also works well on generic single genome assembly (small or mammalian size) and single-cell assembly. Running the analysis is pretty straightforward.
