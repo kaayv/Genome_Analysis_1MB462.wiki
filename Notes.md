@@ -59,13 +59,19 @@ BWA is a software package for mapping low-divergent sequences against a large re
 index	bwa index [-p prefix] [-a algoType] <in.db.fasta>
 Index database sequences in the FASTA format.
 
-OPTIONS:
--p STR	Prefix of the output database [same as db filename]
--a STR	Algorithm for constructing BWT index. Available options are:
-is	IS linear-time algorithm for constructing suffix array. It requires 5.37N memory where N is the size of the database. IS is moderately fast, but does not work with database larger than 2GB. IS is the default algorithm due to its simplicity. The current codes for IS algorithm are reimplemented by Yuta Mori.
+* -p STR - Prefix of the output database [same as db filename]
+* -a STR - Algorithm for constructing BWT index. Available options are:
+* is - IS linear-time algorithm for constructing suffix array. It requires 5.37N memory where N is the size of the database. IS is moderately fast, but does not work with database larger than 2GB. IS is the default algorithm due to its simplicity. 
+
+
 bwtsw	Algorithm implemented in BWT-SW. This method works with the whole human genome.
+
 mem	bwa mem [-aCHMpP] [-t nThreads] [-k minSeedLen] [-w bandWidth] [-d zDropoff] [-r seedSplitRatio] [-c maxOcc] [-A matchScore] [-B mmPenalty] [-O 
 gapOpenPen] [-E gapExtPen] [-L clipPen] [-U unpairPen] [-R RGline] [-v verboseLevel] db.prefix reads.fq [mates.fq]
+In the paired-end mode, the mem command will infer the read orientation and the insert size distribution from a batch of reads.
+
+-t INT	Number of threads
+
 To Solve:
 - What percentage of your reads map back to your contigs? Why do you think that is?
 - What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?
