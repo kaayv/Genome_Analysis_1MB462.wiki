@@ -28,6 +28,7 @@ Marine regions that have seasonal to long-term low dissolved oxygen(DO) concentr
 | 4 | 8 | Functional annotation | Prokaryotic Genome | [Prokka](https://github.com/tseemann/prokka#invoking-prokka)  | ~1 hour(2 cores) | fasta | Annotations in GFF3 format + other standards-compliant output files |
 | 5 | 9 | Annotation | Prokaryotic Genome | [EggNOG mapper](http://eggnog-mapper.embl.de/) | ~ 1 hour | gzip | Multiple file types |
 | 6 | 10 |  Basic phylogenetic placement to bins | Phylogenetic analysis | [PhyloPhlan](https://github.com/biobakery/phylophlan/wiki) | ~6 hours(2 cores) | genome file + multifasta (.faa) | Newick tree file + PhyloXML file |
+| 6 | 11 | Differential expression | Prokka output | [HTseq](https://htseq.readthedocs.io/en/master/) | ~8 hours | | |
 
 
 ## Extra analyses:
@@ -46,7 +47,7 @@ The data is currently organized under the following main folders, **Data, Script
 
 ## Weekly Task decomposition & Checklist
 - [x] **Week 1** - Project plan, Trimming(Trimmomatic) & Quality Analysis(FastQC, MultiQC)
-- [ ] **Week 2** - Metagenome assembly(Megahit), Binning(Metabat)
-- [ ] **Week 3** - Quality check of assembly and bins(CheckM), Mapping/Aligner(BWA)
-- [ ] **Week 4** - Functional annotation(Prokka) 
-- [ ] **Week 5** - Annotation(EggNOG mapper)
+- [x] **Week 2** - Metagenome assembly(Megahit), Binning(Metabat)
+- [x] **Week 3** - Quality check of assembly and bins(CheckM)
+- [x] **Week 4** - Functional annotation(Prokka), Annotation(EggNOG mapper) 
+- [ ] **Week 5** - Mapping/Aligner(BWA), Differential expression(htseq)
