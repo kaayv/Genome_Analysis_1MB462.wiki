@@ -68,7 +68,7 @@ CheckM uses prodigal to identify the genes in the sequences. This creates a phyl
 - ### What is the difference between the estimates of “contamination” and “heterogeneity”?
 CheckM can distinguish between contamination resulting from the presence of genomic fragments from multiple strains and contamination resulting from the inclusion of genomic fragments from more divergent taxa hence detecting strain heterogeneity. The contamination estimate is the prime driving force for determining the heterogeneity & it can be defined as the number of erogenous/single copy genes. 
 - ### How precise are the taxonomic ID’s you initially got?
-The marker lineages show that the metagenome consists of bacteria, archaea & eukaryoarchaea with very limited specifications (for very few organisms) & hence it is not very precise.
+The marker lineages show that the metagenome consists of bacteria, archaea & eukaryoarchaea with very limited specifications (for very few organisms (class)) & hence it is not very precise.
 - ### Is it useful to have a rough ID of your assembled genome? Why?
 It is useful to have a rough ID for the assembly in order to have an idea of what kind of organisms would be present & the data can be further processed with further attention to detail.  It also helps in curation of the dataset which can be further segregated/ processed for better quality of results.
 ![D1 Checkm Results](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/images/D1_checkm.png)
