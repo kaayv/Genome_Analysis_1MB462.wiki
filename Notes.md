@@ -1,4 +1,4 @@
-## TRIMMOMATIC 
+## TRIMMOMATIC (Linn) 
 Trimmomatic is a fast, multithreaded command line tool that can be used to trim and crop Illumina (FASTQ) data as well as to remove adapters. There are two major modes of the program: Paired end mode and Single end mode. The paired end mode will maintain correspondence of read pairs and also use the additional
 information contained in paired reads to better find adapter or PCR primer fragments introduced by the library preparation process.Trimmomatic works with FASTQ files (using phred + 33 or phred + 64 quality scores, depending on the Illumina pipeline used). Files compressed using either "gzip" or "bzip2" are
 supported, and are identified by use of ".gz" or ".bz2" file extensions. 
@@ -24,7 +24,7 @@ To solve:
 - How is the quality of your data after trimming?
 - What do the LEADING, TRAILING and SLIDINGWINDOW options do?
 
-## FastQC 
+## FastQC (Linn)
 FastQC aims to provide a simple way to check the quality of short reads coming from high throughput sequencing pipelines. It performs a modular set of analyses to generate a report that you can use to have a quick impression of whether your data have any problems of which you should be aware before doing any further analysis.
 
 To solve:
@@ -33,7 +33,7 @@ To solve:
 - How is the quality of your data?
 - What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?
 
-## MEGAHIT
+## MEGAHIT (see Lina's)
 MEGAHIT is an ultra-fast and memory-efficient NGS assembler. It is optimized for metagenomes, but also works well on generic single genome assembly (small or mammalian size) and single-cell assembly. Running the analysis is pretty straightforward.
 
 To solve:
@@ -43,8 +43,12 @@ To solve:
 - What is the difference between a ‘contig’ and a ‘unitig’?
 - What is the difference between a ‘contig’ and a ‘scaffold’?
 - What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?
-- Some assemblers can include a read-correction step before doing the assembly. What is this step doing?
+- Some assemblers can include a read-correction step before doing the assembly. What is this step doing? we dont use this here
 - How different do different assemblers perform for the same data?
+
+## METAQUAST
+- ###  What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
+
 
 
 ## METABAT
