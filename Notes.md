@@ -50,9 +50,24 @@ To solve:
 
 To solve:
 To think about:
-- Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?
-- Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins.
-- Do the numbers add up? Is this expected? What does it mean?
+- ### Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?
+The main way that the tool works with is calculating the inter-species distance which can be performed in the following ways. Tetranucleotide frequency is used as sequence composition signatures as different microbial genomes have distinct TNF biases & it is an effective way to distinguish the organisms (calculated using likelihood of inter- and intra-species Euclidean distance). 
+[Reference](https://peerj.com/articles/1165/#p-6)
+![Metabat workflow](https://dfzljdn9uc3pi.cloudfront.net/2015/1165/1/fig-1-2x.jpg)
+- ### Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins. Do the numbers add up? Is this expected? What does it mean?
+The number of contigs in the bins is lesser than that of the number of contigs in the assembly output. The number of contigs and bins are different because Short contigs will be ignored in bins &/ can’t fit the other contigs. (include the numbers)
+
+## CheckM
+- ### How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and contamination of your genomes?
+CheckM uses prodigal to identify the genes in the sequences. This creates a phylogenetic tree. Then the tool runs an hmmer to find out genes. The results from both of the above steps are compared to measure the completeness. The completeness is an estimate of the fraction of genes that are expected to be there which were actually found. The contamination is based on identifying the number of single copy genes, that should only be there once. Given the sample being  metagenomes, the chances of identifying “contaminations” is high because, the different organisms can be mistaken for contamination. The completeness can be wither overrepresented or underrepresented in case of metagenomes.
+- ### What is the difference between the estimates of “contamination” and “heterogeneity”?
+CheckM can distinguish between contamination resulting from the presence of genomic fragments from multiple strains and contamination resulting from the inclusion of genomic fragments from more divergent taxa hence detecting strain heterogeneity. The contamination estimate is the prime driving force for determining the heterogeneity & it can be defined as the number of erogenous/single copy genes. 
+- ### How precise are the taxonomic ID’s you initially got?
+The marker lineages show that the metagenome consists of bacteria, archaea & eukaryoarchaea with very limited specifications (for very few organisms) & hence it is not very precise.
+- ### Is it useful to have a rough ID of your assembled genome? Why?
+It is useful to have a rough ID for the assembly in order to have an idea of what kind of organisms would be present & the data can be further processed with further attention to detail.  It also helps in curation of the dataset which can be further segregated/ processed for better quality of results.
+
+
 
 ## bwa - Burrows-Wheeler Alignment Tool
 BWA is a software package for mapping low-divergent sequences against a large reference genome, such as the human genome. It consists of three algorithms: BWA-backtrack, BWA-SW and BWA-MEM. The first algorithm is designed for Illumina sequence reads up to 100bp, while the rest two for longer sequences ranged from 70bp to 1Mbp.
