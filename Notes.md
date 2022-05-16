@@ -66,6 +66,8 @@ CheckM can distinguish between contamination resulting from the presence of geno
 The marker lineages show that the metagenome consists of bacteria, archaea & eukaryoarchaea with very limited specifications (for very few organisms) & hence it is not very precise.
 - ### Is it useful to have a rough ID of your assembled genome? Why?
 It is useful to have a rough ID for the assembly in order to have an idea of what kind of organisms would be present & the data can be further processed with further attention to detail.  It also helps in curation of the dataset which can be further segregated/ processed for better quality of results.
+![D1 Checkm Results](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/images/D1_checkm.png)
+![D3 Checkm](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/images/D3_checkm.png)
 
 
 
