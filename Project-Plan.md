@@ -50,4 +50,4 @@ The data is currently organized under the following main folders, **Data, Script
 - [x] **Week 2** - Metagenome assembly(Megahit), Binning(Metabat)
 - [x] **Week 3** - Quality check of assembly and bins(CheckM)
 - [x] **Week 4** - Functional annotation(Prokka), Annotation(EggNOG mapper) 
-- [ ] **Week 5** - Mapping/Aligner(BWA), Differential expression(htseq)
+- [x] **Week 5** - Mapping/Aligner(BWA), Differential expression(htseq)
