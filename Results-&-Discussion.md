@@ -1,11 +1,9 @@
 The aim of the project was to first follow a pipeline of tools to assemble, classify & annotate the metagenomic data. All of the basic steps were completed with one extra analysis. We were given with DNA trimmed & RNA untrimmed data of samples from D1(DNA - SRR4342129, RNA - SRR4342137) & D3(DNA - SRR4342133, RNA - SRR4342139) to start with.
 
 The first step performed was the trimming of RNA reads. 
-## TRIMMOMATIC 
+## Trimming reads using TRIMMOMATIC 
 Trimmomatic is a fast, multithreaded command line tool that can be used to trim and crop Illumina (FASTQ) data as well as to remove adapters. There are two major modes of the program: Paired end mode and Single end mode. The paired end mode will maintain correspondence of read pairs and also use the additional information contained in paired reads to better find adapter or PCR primer fragments introduced by the library preparation process.Trimmomatic works with FASTQ files (using phred + 33 or phred + 64 quality scores, depending on the Illumina pipeline used). Files compressed using either "gzip" or "bzip2" are supported, and are identified by use of ".gz" or ".bz2" file extensions. 
-Code used:
-`java -jar /sw/apps/bioinfo/trimmomatic/0.36/milou/trimmomatic-0.36.jar PE -threads 5 -phred33 $SEQDIR/SRR4342137.1.fastq.gz $SEQDIR/SRR4342137.2.fastq.gz $OUTDIR/RNA_trim_37.left_paired.trimmed.fastq.gz $OUTDIR/RNA_trim_37.left_unpaired.trimmed.fastq.gz $OUTDIR/RNA_trim_37.right_paired.trimmed.fastq.gz $OUTDIR/RNA_trim_37.right_unpaired.trimmed.fastq.gz ILLUMINACLIP:/sw/apps/bioinfo/trimmomatic/0.36/milou/adapters/TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36`
-
+The parameters are:
 - threads: Number of threads.
 - phred33: Base quality encoding.
 - LEADING: Remove low quality from the beginning of the sequence by specifying the minimum quality required to keep a base. If the quality is below the base will be skipped.
@@ -16,12 +14,12 @@ Code used:
 The DNA data provided was already trimmed. The task in hand is to trim the RNA sequence data. The quality of the reads before trimming would not be preferable for analysis, so [trimming ](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/Codes/1_trimRNA)was performed. 
 
 
-## FASTQC
+## Quality Analysis with FASTQC & MultiQC
 FastQC aims to provide a simple way to check the quality of short reads coming from high throughput sequencing pipelines. It performs a modular set of analyses to generate a report that you can use to have a quick impression of whether your data have any problems of which you should be aware before doing any further analysis.
 
 The qualities of the trimmed and untrimmed sequences were analysed using this [FASTQC script](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/Codes/2_quality_check_DNA_RNA)
 
-For cumulative visualization & easy interpretation, MultiQC was performed on the reads.
+For cumulative visualization & easy interpretation, [MultiQC](https://github.com/ewels/MultiQC) was performed on the reads.
 This tool gives a one stop, view all for read quality analyses.
 There are few major parameters that has to be considered in assessing the quality of the reads.
 
@@ -46,29 +44,31 @@ The sequence duplication levels are also important because we are in need of one
 
 
 
-## MEGAHIT
+## Metagenome Assembly with MEGAHIT
 
-After assessing the quality of the reads, it is then proceeded to the assembly part! MEGAHIT is an ultra-fast and memory-efficient NGS assembler. It is optimized for metagenomes, but also works well on generic single genome assembly (small or mammalian size) and single-cell assembly. [source](https://github.com/voutcn/megahit)
+After assessing the quality of the reads, it is then proceeded to the assembly part! [MEGAHIT](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/Codes/3_megahit) is an ultra-fast and memory-efficient NGS assembler. It is optimized for metagenomes, but also works well on generic single genome assembly (small or mammalian size) and single-cell assembly. [source](https://github.com/voutcn/megahit)
 The k mer settings are followed according to the recommendations of the paper. The assembly is also run without references(relying on the reference set that the tool has). 
 The kmers were set to these values
 - --k-min 65
 - --k-max 105
 - --k-step 10
 
-## METAQUAST
+## Metagenome Assembly evaluation with METAQUAST
 
-MetaQUAST evaluates and compares metagenome assemblies based on alignments to close references. It is based on [QUAST](http://quast.sourceforge.net/quast.html) genome quality assessment tool, but addresses features specific for metagenome datasets:
+[MetaQUAST](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/Codes/4_metaquast4megahit) evaluates and compares metagenome assemblies based on alignments to close references. It is based on [QUAST](http://quast.sourceforge.net/quast.html) genome quality assessment tool, but addresses features specific for metagenome datasets:
 Huge species diversity – the tool accepts multiple references and makes multi-genome tables and plots, including Krona charts.
 Commonly unknown species content – the tool automatically detects and downloads reference sequences from NCBI.
 Presence of highly relative genomes – the tool detects chimeric contigs and reports "interspecies misassemblies" in addition to the regular assembly errors types. [source](http://quast.sourceforge.net/metaquast)
 
 The results are as follows:
 The base statistics for D1(oxic samples)
+
 ![image](https://user-images.githubusercontent.com/98012800/169373231-d693b30b-95c0-4b1f-b91e-e7d6b3510e7d.png)
 
 The analysis shows that the final contigs make up to 55% of the genome fraction with 89 614 contigs when compared to 1 reference(I understand that it was the only reference that was aligning well.)
 
 The contig plot for D1(oxic)
+
 ![image](https://user-images.githubusercontent.com/98012800/169373327-05a3899f-797b-4c30-859b-0fdf692ff4e6.png)
 ![image](https://user-images.githubusercontent.com/98012800/169373362-18af313a-fd29-4237-8fad-5e6dc5857118.png)
 
@@ -85,34 +85,71 @@ The analysis shows that the final contigs make up to 1%, which is very low, of t
 
 The listed species are the references that are mapped against the contigs in the assembly!
 
+I was trying to do depth normalization of the assembly by aligning the assembly with the given DNA sequences. I was not successful in that stream of analysis so I stuck on to the basic analysis. I believed that the addition of that step would have given me better results in regards to bins & further processes. 
 
+## Binning of the assembled reads with METABAT
+MetaBAT is an automated metagenome binning software which integrates empirical probabilistic distances of genome abundance and tetranucleotide frequency. MetaBAT, An Efficient Tool for Accurately Reconstructing Single Genomes from Complex Microbial Communities. Grouping large genomic fragments assembled from shotgun metagenomic sequences to deconvolute complex microbial communities, or metagenome binning, enables the study of individual organisms and their interactions. [source](https://bitbucket.org/berkeleylab/metabat/src)
+The script used to run the tool is [here](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/Codes/5_metabat)
 
+The parameters used in the analysis are as follows -- this does not have any specific parameter constraints during the process.
+- -i: input
+- -o: output
+- -t: number of threads
+- -v: verbose
 
+Just like assembly, the evaluation & visualization of the binning process is done with another tool!
 
+## Binning evaluation with CheckM!
+[CheckM](https://kbase.us/applist/apps/kb_Msuite/run_checkM_lineage_wf/release#:~:text=CheckM%20provides%20a%20set%20of,copy%20within%20a%20phylogenetic%20lineage.) provides a set of tools for assessing the quality of genomes recovered from isolates, single cells, or metagenomes. It provides robust estimates of genome completeness and contamination by using collocated sets of genes that are ubiquitous and single-copy within a phylogenetic lineage. This tools also has options to produce a lot of plots & summaries(which I tried but couldn't get it done in time). Here are the results obtained! It is a table that says what kind of organism be potentially present(from metabat) and how reliable is the prediction(with scores of completeness, contamination & heterogeneity)
 
+[Here](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/images%26files/qa_D1.out) is the table for D1(oxic sample)!
 
+![d1](https://user-images.githubusercontent.com/98012800/169379587-5ffba3f7-ab66-45eb-8963-6a26489f0785.jpg)
 
+[Here](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/images%26files/qa_D3.out) is the table for D3(anoxic sample)! 
 
+![2022-05-19 20_54_31-qa_D3 - Notepad](https://user-images.githubusercontent.com/98012800/169379619-bc626bc7-6f24-4aae-a5a6-89cfe58ef149.jpg)
 
+The important factors to consider while choosing the bins are completeness, contamination & heterogeneity. The completeness has to be at least above 50%, contamination less than 10.
+Strain heterogeneity is an important factor to consider here. It indicates how many unique organisms(contigs) are present in a bin. Hence, the bins with more than 0 heterogeneity can be preferably used for the downstream analysis(but I chose to keep all of them to see what happens :))
 
 
 ## BWA - Mapping reads
 
-BWA is a software package for mapping low-divergent sequences against a large reference genome, such as the human genome. It consists of three algorithms: BWA-backtrack, BWA-SW and BWA-MEM. The first algorithm is designed for Illumina sequence reads up to 100bp, while the rest two for longer sequences ranged from 70bp to 1Mbp.
-index	bwa index [-p prefix] [-a algoType] <in.db.fasta>
-Index database sequences in the FASTA format.
+BWA is a software package for mapping low-divergent sequences against a large reference genome, such as the human genome. It consists of three algorithms: BWA-backtrack, BWA-SW and BWA-MEM. 
+BWA & sam tools were used to map the transcripts against the bins for differential expression analysis. I tried to replicate the method that the authors used by combining all the bins into one but it did not quite work out for me so I proceeded with running BWA mapping for each of the bins.  
+After mapping and sorting, the percent of mapped genes was elucidated.
+Here are the mapped % of genes
 
-* -p STR - Prefix of the output database [same as db filename]
-* -a STR - Algorithm for constructing BWT index. Available options are:
-* is - IS linear-time algorithm for constructing suffix array. It requires 5.37N memory where N is the size of the database. IS is moderately fast, but does not work with database larger than 2GB. IS is the default algorithm due to its simplicity. 
+![bwa](https://user-images.githubusercontent.com/98012800/169384273-5c10af14-cf50-4cce-ad3d-6a633124fd2a.jpg)
+
+The number of mapped genes against the transcriptome is very less, which can be due to RNA contamination(?)
+
+## Expression studies with HTSEQ
+HTseq is a powerful tool to process High Throughput sequencing data. Here it was used to find out the counts of genes expressed by using the bwa alignment & the gff annotation file from Eggnog mapper. I have the results available however I am facing some problems regarding visualizing the output.(which will be updated)
+
+#Phylogenetic placement with PHYLOPHLAN
+PhyloPhlAn is an integrated pipeline for large-scale phylogenetic profiling of genomes and metagenomes. PhyloPhlAn is an accurate, rapid, and easy-to-use method for large-scale microbial genome characterization and phylogenetic analysis at multiple levels of resolution. PhyloPhlAn can assign both genomes and metagenome-assembled genomes (MAGs) to species-level genome bins (SGBs). PhyloPhlAn can reconstruct strain-level phylogenies using clade-specific maximally informative phylogenetic markers.[source](https://github.com/biobakery/phylophlan)
+In addition to phylogenetic identification by CheckM, this helps in refining the taxonomy of the organisms present.
+
+The tree for D1
+
+![D1 tree int nwk](https://user-images.githubusercontent.com/98012800/169387530-309e0ade-d75a-47bf-8f80-fe2a00aa7c1a.jpeg)
+
+The refined classification for D1 is as follows. 
+
+![phyloD1](https://user-images.githubusercontent.com/98012800/169387377-d5c5017e-af04-4814-bc7f-7243ce36c086.jpg)
+
+The tree for D3
+
+![D3 tree int nwk](https://user-images.githubusercontent.com/98012800/169388079-e9214ea1-55b3-416d-96f3-78e0926f4eaa.jpeg)
+
+The refined classification for D3
+
+![d3333333](https://user-images.githubusercontent.com/98012800/169388573-3501d70b-64f2-458b-ac92-5605ed6d3530.jpg)
+
+It can be observed that the classification goes no further than family. This shows weak taxonomic assignment for the bins. This can be due to the absence of normalization of the contigs since it gives more clarity to the population. 
 
 
-bwtsw	Algorithm implemented in BWT-SW. This method works with the whole human genome.
-
-mem	bwa mem [-aCHMpP] [-t nThreads] [-k minSeedLen] [-w bandWidth] [-d zDropoff] [-r seedSplitRatio] [-c maxOcc] [-A matchScore] [-B mmPenalty] [-O 
-gapOpenPen] [-E gapExtPen] [-L clipPen] [-U unpairPen] [-R RGline] [-v verboseLevel] db.prefix reads.fq [mates.fq]
-In the paired-end mode, the mem command will infer the read orientation and the insert size distribution from a batch of reads.
-
--t INT	Number of threads
 
 
