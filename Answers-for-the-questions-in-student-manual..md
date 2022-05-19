@@ -149,7 +149,9 @@ In case of eukaryotes, the expression system is more complicated with several co
 
 - What percentage of reads map to genes?
 
-(insert table) Refer to the table
+![image](https://user-images.githubusercontent.com/98012800/169365994-a8796620-6841-49ad-bb88-ef66a8134333.png)
+
+Refer to the table
 
 - How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?
 The reads that does not map back can be due to the type of data in hand. For this instance, the metagenomic data could contain either different organisms that haven't been reported yet or they might be incomplete.
