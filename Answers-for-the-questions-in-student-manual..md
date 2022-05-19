@@ -154,6 +154,7 @@ In case of eukaryotes, the expression system is more complicated with several co
 Refer to the table
 
 - How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?
+
 The reads that does not map back can be due to the type of data in hand. For this instance, the metagenomic data could contain either different organisms that haven't been reported yet or they might be incomplete.
 
 - What do you interpret from your read coverage differences across the genome?
