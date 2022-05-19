@@ -1,37 +1,44 @@
-## TRIMMOMATIC (Linn) 
-Trimmomatic is a fast, multithreaded command line tool that can be used to trim and crop Illumina (FASTQ) data as well as to remove adapters. There are two major modes of the program: Paired end mode and Single end mode. The paired end mode will maintain correspondence of read pairs and also use the additional
-information contained in paired reads to better find adapter or PCR primer fragments introduced by the library preparation process.Trimmomatic works with FASTQ files (using phred + 33 or phred + 64 quality scores, depending on the Illumina pipeline used). Files compressed using either "gzip" or "bzip2" are
-supported, and are identified by use of ".gz" or ".bz2" file extensions. 
+The aim of the project was to first follow a pipeline of tools to assemble, classify & annotate the metagenomic data. All of the basic steps were completed with one extra analysis. We were given with DNA trimmed & RNA untrimmed data of samples from D1(DNA - SRR4342129, RNA - SRR4342137) & D3(DNA - SRR4342133, RNA - SRR4342139) to start with. The Methods, Results & Discussion part will entail the steps executed, the outputs, discussion of the outputs & answering questions from the student manual.
+
+The first step performed was the trimming of RNA reads. 
+## TRIMMOMATIC 
+Trimmomatic is a fast, multithreaded command line tool that can be used to trim and crop Illumina (FASTQ) data as well as to remove adapters. There are two major modes of the program: Paired end mode and Single end mode. The paired end mode will maintain correspondence of read pairs and also use the additional information contained in paired reads to better find adapter or PCR primer fragments introduced by the library preparation process.Trimmomatic works with FASTQ files (using phred + 33 or phred + 64 quality scores, depending on the Illumina pipeline used). Files compressed using either "gzip" or "bzip2" are supported, and are identified by use of ".gz" or ".bz2" file extensions. 
 ### Code used:
 `java -jar /sw/apps/bioinfo/trimmomatic/0.36/milou/trimmomatic-0.36.jar PE -threads 5 -phred33 $SEQDIR/SRR4342137.1.fastq.gz $SEQDIR/SRR4342137.2.fastq.gz $OUTDIR/RNA_trim_37.left_paired.trimmed.fastq.gz $OUTDIR/RNA_trim_37.left_unpaired.trimmed.fastq.gz $OUTDIR/RNA_trim_37.right_paired.trimmed.fastq.gz $OUTDIR/RNA_trim_37.right_unpaired.trimmed.fastq.gz ILLUMINACLIP:/sw/apps/bioinfo/trimmomatic/0.36/milou/adapters/TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36`
 
--phred33: the base quality encoding.
-
--ILLUMINACLIP:/sw/apps/bioinfo/trimmomatic/0.36/milou/adapters/TruSeq3-PE.fa:2:30:10: Indicating Illumina adapters
-
--LEADING: Remove low quality from the beginning, specify minimum quality required to keep a base.
-
--TRAILING: Remove low quality from the end, specify minimum quality required to keep a base.
-
--SLIDINGWINDOW: Sliding window trimming approach, based on window size and average quality required.
-
--MINLEN: Removes reads that falls below the specified minimum length.
 
 To solve:
-- How many reads have been discarded after trimming?
+- ### How many reads have been discarded after trimming?
+From MultiQC output, the number of reads of the samples before & after trimming were recorded. For D1, the average number of untrimmed reads for right & left pair is (638804+735623)/2=687213.5 and for D3, the average = (481113+731927)/2=606520.0.
+Consecutively after trimming, D1 had (490454+546467)/2=518460.5 and for D3, it was (352238+410939)/2=381588.5. This shows that there were 24.2% reads trimmed out from sample D1 & 37% from the sample D3.
+- ### How can this affect your future analyses and results?
+The process of trimming removes sequences with low quality bases, based on the quality score in the fastq files. It also removes adapters from the sequences. From a metagenomic analysis point of view, this step is not very critical but for better clarity of sequences in downstream analysis, it is however essential. Overtrimming of sequences can lead to incomplete transcriptomes. 
+- ### How is the quality of your data after trimming?
+The phred score per base has gone from 1-40(untrimmed) to 28-40(trimmed). The higher the phred score, better the quality.
+This is represented by the images below. To the left is D1 left paired Untrimmed sequence & the one to the right is D1 left paired trimmed.
+![Untrimmed D1 left paired ](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/images%26files/d1_untrimmed.png)
+![Trimmed D1 left paired ](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/images%26files/d1_trimmed.png)
+- ### What do the LEADING, TRAILING and SLIDINGWINDOW options do?
+1. > The Leading option removes low quality bases from the beginning of the sequence by specifying the minimum quality required to keep a base. 
+1. > Trailing option removes the bases in the end of the sequence based on the minimum quality score required.
+1. > The sliding window trimming is done by using the sliding window approach to examine the quality of the bases based on the average quality of the window and window size.
 
-- How can this affect your future analyses and results?
-- How is the quality of your data after trimming?
-- What do the LEADING, TRAILING and SLIDINGWINDOW options do?
-
-## FastQC (Linn)
+## FastQC 
 FastQC aims to provide a simple way to check the quality of short reads coming from high throughput sequencing pipelines. It performs a modular set of analyses to generate a report that you can use to have a quick impression of whether your data have any problems of which you should be aware before doing any further analysis.
+Code template used:
+`for file in $RNA/*
+do
+fastqc $file -o $OUT/RNA_untrimmed/
+done`
 
 To solve:
-- What is the structure of a FASTQ file?
-- How is the quality of the data stored in the FASTQ files? How are paired reads identified?
-- How is the quality of your data?
-- What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?
+- ### What is the structure of a FASTQ file?
+The first line of the FASTQ is its sequence header which starts with an ‘@’. Everything from the leading ‘@’ to the first whitespace character is the sequence identifier & everything after is the sequence description. The second line is the sequence.
+The third line starts with ‘+’ and can have the same sequence identifier appended. The fourth line are the quality scores. [source](https://learn.gencore.bio.nyu.edu/ngs-file-formats/fastq-format/)
+- ### How is the quality of the data stored in the FASTQ files? How are paired reads identified?
+
+- ### How is the quality of your data?
+- ### What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?
 
 ## MEGAHIT (see Lina's)
 MEGAHIT is an ultra-fast and memory-efficient NGS assembler. It is optimized for metagenomes, but also works well on generic single genome assembly (small or mammalian size) and single-cell assembly. Running the analysis is pretty straightforward.
