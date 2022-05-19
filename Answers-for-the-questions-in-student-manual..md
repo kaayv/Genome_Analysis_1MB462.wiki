@@ -196,30 +196,69 @@ The reads that does not map back can be due to the type of data in hand. For thi
 The read coverage differences observed can be a result of difference in transcription patterns in the organisms or the abundance of organisms
   
 - Do you see big differences between replicates?
+
 We are not handling many replicates in this study.
 
 ## SAMTOOLS
 - What is the structure of a SAM file, and how does it relate to a BAM file?
+
+The SAM format consists of one header section and one alignment section. The lines in the header section start with character ‘@’, and lines in the alignment section do not. All lines are TAB delimited. Each alignment line has 11 mandatory fields and a variable number of optional fields. BAM files are compressed binary  versions of SAM files.[source](https://academic.oup.com/bioinformatics/article/25/16/2078/204688)
+
 - What is the structure of vcf and bcf files?
+
+VCF is a text file format (most likely stored in a compressed manner). It contains meta-information lines, a header line, and then data lines each containing information about a position in the genome. The format also has the ability to contain genotype information on samples for each position. A bcf is a binary vcf file.
+
 - How many SNPs and INDELs do you get?
+
+It is not relevant to metagenomics.
+
 - How is the quality of those variants?
+
+It is not relevant to metagenomics.
+
 - What is the difference between the variant quality, the mapping quality and the fastq quality?
+
+It is not relevant to metagenomics.
+
 - How are these variantes distributed along the genome?
+
+It is not relevant to metagenomics.
 
 ## HTSEQ
 -  What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
+
+On an attempt to compare the counts of genes expressed, we can observe that not many genes are reported as being expressed and the genes expressed are low in copy number as well. The expression levels of genes also indicate that they might be either housekeeping genes or differentially expressed genes.
+
 -  In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?
+
+The lack of statistical power is due to the lack of sample types(here we have only 2) where it works better for a large set of samples. The levels of gene expression is also a driving factor of the quality of the differential expression analysis.
 
 ## PHYLOPHLAN
 - How precise are the taxonomic ID’s you got? How could you improve them? What are the implications of erroneous IDs to the analyses?
 
+The best resolution that the tool could go to was Family. This is not as accurate as expected but probably with depth normalization before binning would have resulted in more accurate predictions. Better set of references could also result in better prediction. It is quite a sensitive step if elucidating the varieties of organisms and their relationships is of main focus. Erroneous predictions will result in incorrect downstream analysis. 
+
 ## PROKKA & EGGNOG
 - What types of features are detected by the software? Which ones are more reliable a priori?
+
+The features predicted by the software are the number of contigs, CDs, rRNA, tRNA, mRNA & hypothetical proteins. The most reliable results are of RNA since the expression can be conserved among organisms.
+
 - How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?
+
+(insert table)
+
 - Why is it more difficult to do the functional annotation in eukaryotic genomes?
+
+It is difficult to predict eukaryotic genomes than prokaryotic genomes because of features such as presence of repeats, several splice variants, different start codons & regions before start codons. Whereas prokaryotes have high gene density and no such structural complications as eukaryotes.
+
 - How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?
+
+Refer to the table. The prediction of hypothetical proteins is based on the type of algorithm and database used to predict features. The reasons might be that they're not produced in vivo or have been identified but not entirely characterized. For instance the prokka software predicts so many hypothetical proteins whereas eggnog porduces fewer. A change in algorithm & database that they're annotated based on would help refine annotation.
+
 - How can you evaluate the quality of the obtained functional annotation?
+
+Comparing different annotation methods might help in this case. Additional annotation with the transcriptome is also a good way to validate the annotation.
+
 - How comparable are the results obtained from two different structural annotation softwares?
 
-
-## Add rest of the sections
+Only one structural annotation software was used.
