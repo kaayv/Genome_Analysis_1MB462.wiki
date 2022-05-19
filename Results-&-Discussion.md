@@ -52,6 +52,7 @@ The kmers were set to these values
 - --k-min 65
 - --k-max 105
 - --k-step 10
+ 
 
 ## Metagenome Assembly evaluation with METAQUAST
 
@@ -151,5 +152,22 @@ The refined classification for D3
 It can be observed that the classification goes no further than family. This shows weak taxonomic assignment for the bins. This can be due to the absence of normalization of the contigs since it gives more clarity to the population. 
 
 
+## Structural & Functional Annotation using PROKKA & EGGNOG MAPPER
+ 
+The structural and functional annotation is important for prokaryotic metagenome to identify the differentially expressed genes especially in this study while comparing organisms from regions of low oxygen levels & the mechanisms they follow to thrive in the environment. The structural annotation tells us what are the coding regions, miscellaneous RNA coding regions in the genome. The functional annotation is essential to indicate what the genes are doing - hence predicting their characteristics!
 
+Here is the structural annotation of the bins separately
+
+![prokkafull](https://user-images.githubusercontent.com/98012800/169395626-982a5009-d490-41e6-808b-60a041c4932d.jpg)
+
+The weird thing I observed is that the tool either did not predict the hypothetical proteins or there was a problem with the file(anywhere along the pipeline - which I desperately hope isn't the case) when theoretically there should be a lot of hypothetical proteins that were predicted. 
+The functional annotations file was pretty tough to visualize so I will try & find a way to do it.
+
+## Extra Analysis - Profiling using MetaPhlAn!
+MetaPhlAn (Metagenomic Phylogenetic Analysis) is a computational tool for profiling the composition of microbial communities from metagenomic shotgun sequencing data.source)[https://huttenhower.sph.harvard.edu/metaphlan/] The tool was run for the shotgun DNA reads directly. The reference genomes were set to default for the analysis(however I wanted to try and have a choice of reference genomes)
+The results are as follows!
+
+![meta](https://user-images.githubusercontent.com/98012800/169397484-44f7fcc7-08e0-4223-9528-93caa05201f0.jpg)
+
+It can be observed that the classification is tuned only to the clade & phylum levels with the proportion of the D1 & D3 metagenomes entails
 
