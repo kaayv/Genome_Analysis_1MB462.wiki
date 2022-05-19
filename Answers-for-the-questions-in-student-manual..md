@@ -126,8 +126,6 @@ Metaquast's assessment of the genomes is by comparing the assembly with its own 
 
 ## METABAT
 
-To solve:
-
 - Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?
 
 The main way that the tool works with is calculating the inter-species distance which can be performed in the following ways. Tetranucleotide frequency is used as sequence composition signatures as different microbial genomes have distinct TNF biases & it is an effective way to distinguish the organisms (calculated using likelihood of inter- and intra-species Euclidean distance). 
@@ -139,7 +137,7 @@ The main way that the tool works with is calculating the inter-species distance 
 - Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins. Do the numbers add up? Is this expected? 
 What does it mean?
 
-The number of contigs in the bins( is lesser than that of the number of contigs in the assembly output. The number of contigs and bins are different because Short contigs will be ignored in bins &/ can’t fit the other contigs. (include the numbers)
+The number of contigs in the bins(D1=3963 & D3=7214) is way lesser than that of the number of contigs(D1=89614&D3=88130) in the assembly output. The number of contigs and bins are different because Short contigs will be ignored in bins &/ can’t fit the other contigs. 
 
 ## CheckM
 - How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and contamination of your genomes?
@@ -157,9 +155,6 @@ The marker lineages show that the metagenome consists of bacteria, archaea & euk
 - Is it useful to have a rough ID of your assembled genome? Why?
 
 It is useful to have a rough ID for the assembly in order to have an idea of what kind of organisms would be present & the data can be further processed with further attention to detail.  It also helps in curation of the dataset which can be further segregated/ processed for better quality of results.
-![D1 Checkm Results](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/images/D1_checkm.png)
-![D3 Checkm](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/images/D3_checkm.png)
-
 
 
 ## bwa - Burrows-Wheeler Alignment Tool
@@ -182,11 +177,26 @@ In the paired-end mode, the mem command will infer the read orientation and the 
 
 To Solve:
 - What percentage of your reads map back to your contigs? Why do you think that is?
+
+(Insert table) Because it is a metagenomic assembly, it is expected that the reads mapped back is low.
+
 - What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?
+
+In case of eukaryotes, the expression system is more complicated with several components such as introns, non coding regions & especially dealing with transcriptomes requires additional parameters or filters for splice variants and so on. But in prokaryotes, it is rather simple since they dont entail these above elements apart from coding region. 
+
 - What percentage of reads map to genes?
+
+(insert table) Refer to the table
+
 - How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?
+The reads that does not map back can be due to the type of data in hand. For this instance, the metagenomic data could contain either different organisms that haven't been reported yet or they might be incomplete.
+
 - What do you interpret from your read coverage differences across the genome?
+
+The read coverage differences observed can be a result of difference in transcription patterns in the organisms or the abundance of organisms
+  
 - Do you see big differences between replicates?
+We are not handling many replicates in this study.
 
 ## SAMTOOLS
 - What is the structure of a SAM file, and how does it relate to a BAM file?
@@ -195,6 +205,21 @@ To Solve:
 - How is the quality of those variants?
 - What is the difference between the variant quality, the mapping quality and the fastq quality?
 - How are these variantes distributed along the genome?
+
+## HTSEQ
+-  What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
+-  In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?
+
+## PHYLOPHLAN
+- How precise are the taxonomic ID’s you got? How could you improve them? What are the implications of erroneous IDs to the analyses?
+
+## PROKKA & EGGNOG
+- What types of features are detected by the software? Which ones are more reliable a priori?
+- How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?
+- Why is it more difficult to do the functional annotation in eukaryotic genomes?
+- How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?
+- How can you evaluate the quality of the obtained functional annotation?
+- How comparable are the results obtained from two different structural annotation softwares?
 
 
 ## Add rest of the sections
