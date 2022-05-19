@@ -13,6 +13,7 @@ The process of trimming removes sequences with low quality bases, based on the q
 
 The phred score per base has gone from 1-40(untrimmed) to 28-40(trimmed). The higher the phred score, better the quality.
 This is represented by the images below. To the left is D1 left paired Untrimmed sequence & the one to the right is D1 left paired trimmed.
+
 ![Untrimmed D1 left paired ](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/images%26files/d1_untrimmed.png)
 ![Trimmed D1 left paired ](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/images%26files/d1_trimmed.png)
 
