@@ -142,7 +142,7 @@ It is useful to have a rough ID for the assembly in order to have an idea of wha
 
 - What percentage of your reads map back to your contigs? Why do you think that is?
 
-![image](https://user-images.githubusercontent.com/98012800/169400207-8c2f87a0-982e-4ed7-8723-cf92d57f97e1.png)
+![image](https://user-images.githubusercontent.com/98012800/169365994-a8796620-6841-49ad-bb88-ef66a8134333.png)
 
  Because it is a metagenomic assembly, it is expected that the reads mapped back is low.
 
@@ -152,7 +152,6 @@ In case of eukaryotes, the expression system is more complicated with several co
 
 - What percentage of reads map to genes?
 
-![image](https://user-images.githubusercontent.com/98012800/169365994-a8796620-6841-49ad-bb88-ef66a8134333.png)
 
 Refer to the table
 
