@@ -28,10 +28,11 @@ Marine regions that have seasonal to long-term low dissolved oxygen(DO) concentr
 | 4 | 8 | Functional annotation | Prokaryotic Genome | [Prokka](https://github.com/tseemann/prokka#invoking-prokka)  | ~1 hour(2 cores) | fasta | Annotations in GFF3 format + other standards-compliant output files |
 | 5 | 9 | Annotation | Prokaryotic Genome | [EggNOG mapper](http://eggnog-mapper.embl.de/) | ~ 1 hour | gzip | Multiple file types |
 | 6 | 10 |  Basic phylogenetic placement to bins | Phylogenetic analysis | [PhyloPhlan](https://github.com/biobakery/phylophlan/wiki) | ~6 hours(2 cores) | genome file + multifasta (.faa) | Newick tree file + PhyloXML file |
-| 6 | 11 | Differential expression | EggNOG output | [HTseq](https://htseq.readthedocs.io/en/master/) | ~8 hours | | |
+| 6 | 11 | Differential expression | Annotation & BWA data | [HTseq](https://htseq.readthedocs.io/en/master/) | ~8 hours | EggNOG & BWA output | Gene Counts |
+| 6 | 12 | Microbial profiling | DNA reads | [MetaPhlAn](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-3.0) | ~5 hours | Shotgun sequences - DNA | txt |
 
 
-## Extra analyses:
+## Possible Extra analyses:
 * Abundance of different organisms/bins.
 * Refine taxonomic ID of assembled genomes.
 * Metabolic pathway reconstructions for chosen bins
@@ -42,12 +43,11 @@ Marine regions that have seasonal to long-term low dissolved oxygen(DO) concentr
 
 
 ## Data Organization
-The data is currently organized under the following main folders, **Data, Scripts, Results & Slurm Outputs**. The Data folder contains **fastqc, metadata.csv,  raw_data & RNA_trimmed_files**(so far). The **Codes** folder contains all the scripts run for all the analyses run. The **Results** folder has the FASTQC results obtained. Finally, the **Slurm Outputs** contains all the slurm file outputs renamed according to the analyses run. (the tree structure will be updated soon).
-
+The data is currently organized under the following main folders, **Data, Scripts, Results & Slurm Outputs**. The Data folder contains **fastqc, metadata.csv,  raw_data & RNA_trimmed_files**(so far). The **Codes** folder contains all the scripts run for all the analyses run. The **Results** folder has the FASTQC results obtained. Finally, the **Slurm Outputs** contains all the slurm file outputs renamed according to the analyses run. The results from analyses were moved to & operated from **nobackup** folder due to space issues in allocated directory. The Results & Data folders were ignored from version updates due to file size limitations on Github. The data organisation can be found [here](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/images%26files/tree1.txt) and [here](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/images%26files/tree_results.txt)
 
 ## Weekly Task decomposition & Checklist
 - [x] **Week 1** - Project plan, Trimming(Trimmomatic) & Quality Analysis(FastQC, MultiQC)
 - [x] **Week 2** - Metagenome assembly(Megahit), Binning(Metabat)
 - [x] **Week 3** - Quality check of assembly and bins(CheckM)
 - [x] **Week 4** - Functional annotation(Prokka), Annotation(EggNOG mapper) 
-- [x] **Week 5** - Mapping/Aligner(BWA), Differential expression(htseq)
+- [x] **Week 5** - Mapping/Aligner(BWA), Differential expression(htseq), 
