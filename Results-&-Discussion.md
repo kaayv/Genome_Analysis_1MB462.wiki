@@ -127,7 +127,11 @@ Here are the mapped % of genes
 The number of mapped genes against the transcriptome is very less, which can be due to RNA contamination(?)
 
 ## Expression studies with HTSEQ
-HTseq is a powerful tool to process High Throughput sequencing data. Here it was used to find out the counts of genes expressed by using the bwa alignment & the gff annotation file from Eggnog mapper. I have the results available however I am facing some problems regarding visualizing the output.(which will be updated)
+HTseq is a powerful tool to process High Throughput sequencing data. Here it was used to find out the counts of genes expressed by using the bwa alignment & the gff annotation file from Eggnog mapper.
+
+![image](https://user-images.githubusercontent.com/98012800/169398007-cd1f267a-171d-4ca0-b429-9c979f57b12f.png)
+
+From the image above, we can see that the genes expressed & the counts are very low, for the most part.
 
 #Phylogenetic placement with PHYLOPHLAN
 PhyloPhlAn is an integrated pipeline for large-scale phylogenetic profiling of genomes and metagenomes. PhyloPhlAn is an accurate, rapid, and easy-to-use method for large-scale microbial genome characterization and phylogenetic analysis at multiple levels of resolution. PhyloPhlAn can assign both genomes and metagenome-assembled genomes (MAGs) to species-level genome bins (SGBs). PhyloPhlAn can reconstruct strain-level phylogenies using clade-specific maximally informative phylogenetic markers.[source](https://github.com/biobakery/phylophlan)
