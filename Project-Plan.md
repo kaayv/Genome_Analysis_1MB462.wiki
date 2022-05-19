@@ -29,7 +29,7 @@ Marine regions that have seasonal to long-term low dissolved oxygen(DO) concentr
 | 5 | 9 | Annotation | Prokaryotic Genome | [EggNOG mapper](http://eggnog-mapper.embl.de/) | ~ 1 hour | gzip | Multiple file types |
 | 6 | 10 |  Basic phylogenetic placement to bins | Phylogenetic analysis | [PhyloPhlan](https://github.com/biobakery/phylophlan/wiki) | ~6 hours(2 cores) | genome file + multifasta (.faa) | Newick tree file + PhyloXML file |
 | 6 | 11 | Differential expression | Annotation & BWA data | [HTseq](https://htseq.readthedocs.io/en/master/) | ~8 hours | EggNOG & BWA output | Gene Counts |
-| 6 | 12 | Microbial profiling | DNA reads | [MetaPhlAn](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-3.0) | ~5 hours | Shotgun sequences - DNA | txt |
+| 6 | 12 | Microbial profiling(extra) | DNA reads | [MetaPhlAn](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-3.0) | ~5 hours | Shotgun sequences - DNA | txt |
 
 
 ## Possible Extra analyses:
