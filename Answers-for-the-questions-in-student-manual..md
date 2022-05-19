@@ -26,6 +26,7 @@ This is represented by the images below. To the left is D1 left paired Untrimmed
 ## FastQC 
 FastQC aims to provide a simple way to check the quality of short reads coming from high throughput sequencing pipelines. It performs a modular set of analyses to generate a report that you can use to have a quick impression of whether your data have any problems of which you should be aware before doing any further analysis.
 Code template used:
+
 `for file in $RNA/*
 do
 fastqc $file -o $OUT/RNA_untrimmed/
@@ -33,57 +34,128 @@ done`
 
 To solve:
 - What is the structure of a FASTQ file?
+
 The first line of the FASTQ is its sequence header which starts with an ‘@’. Everything from the leading ‘@’ to the first whitespace character is the sequence identifier & everything after is the sequence description. The second line is the sequence.
 The third line starts with ‘+’ and can have the same sequence identifier appended. The fourth line are the quality scores. [source](https://learn.gencore.bio.nyu.edu/ngs-file-formats/fastq-format/)
+
 - How is the quality of the data stored in the FASTQ files? How are paired reads identified?
+
 The quality of data stored in the fastq files are on line 4. They are represented in ASCII characters. Paired reads are identified as R1 & R2.
+
 - How is the quality of your data?
+
 Based on the mean quality score from MultiQC output, the quality of the reads after trimming seems to be better & acceptable. The green lines indicate the trimmed files, the red lines are for untrimmed files.
+
 ![base quality](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/images%26files/fastqc_per_base_sequence_quality_plot.png) 
 
 The other important quality of the data is the sequence duplication levels. Given this is a metagenome sequence, we appreciate the presence of one unique read per organism is appreciated,=. The reads also tend to prove that the dataset has a one read per sequence and the duplication levels are indeed low.
+
 ![dul levels](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/images%26files/fastqc_sequence_duplication_levels_plot.png)
 
 - What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?
+
 The major issues would be adapter sequences since we are handling Illumina reads and maybe a bit of PCR primer sequences. They might form false overlaps and might result in false positives.
   
-## MEGAHIT (see Lina's)
+## MEGAHIT 
+
 MEGAHIT is an ultra-fast and memory-efficient NGS assembler. It is optimized for metagenomes, but also works well on generic single genome assembly (small or mammalian size) and single-cell assembly. Running the analysis is pretty straightforward.
+Code used:
+
+`megahit --k-min 65 --k-max 105 --k-step 10 --kmin-1pass -1 $DNA/SRR4342129_1.paired.trimmed.fastq.gz -2 $DNA/SRR4342129_2.paired.trimmed.fastq.gz -o $OUTDIR/D1_megahit_output 2>$OUTDIR/D1_assembly_output`
+
+k-min, k-max, k-step - the different kmer values to be considered. k-min for the lowest, k-max for the highest & k-step for the size of step. The tool also considers the forward and reverse reads for assembly.
 
 To solve:
 - What information can you get from the plots and reports given by the assembler (if you get any)?
+
+The assembler we used did not result in a plot/reports. The results that we obtained were the final contigs.
+
 - What intermediate steps generate informative output about the assembly?
+
+The intermediate steps are producing contigs with different k-mer limits.
+
 - How many contigs do you expect? How many do you obtain?
+
+Since we are handling metagenome of not characterized ecosystem, we cannot expect the number of contigs that the assembler would result in. Also given we are handling several bacterial genomes, we cannot really predict the number of contigs unlike eukaryotes.
+
 - What is the difference between a ‘contig’ and a ‘unitig’?
+
+A contig is an assembled genome fragment, as a result of overlapping reads, provides a contiguous representation of the genomic region. A unitig is a special type of contig that is in other terms, high confidence contig. It is the perfect representation of a contig which has full consistency with reads, overlaps & mate constraints.
+
 - What is the difference between a ‘contig’ and a ‘scaffold’?
+
+As stated above, A contig is an assembled genome fragment, as a result of overlapping reads, provides a contiguous representation of the genomic region. A scaffold is formed by aligning contigs together.
+
 - What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?
-- Some assemblers can include a read-correction step before doing the assembly. What is this step doing? we dont use this here
+
+K mers are short segments of the sequence of length k. The kmer usage is purely based on the type of data that's being handled, the purpose of analysis. The kmers used here were chosen as suggested by the paper. The advantages od using lower limit is that they are less likely to overlap & can thus be used for De Bruijn graphs. The higher kmer results in overlaps that has more information, relatively. A disadvantage would be that the large kmers will take up more time and computation space.
+
+- Some assemblers can include a read-correction step before doing the assembly. What is this step doing? 
+
+The read correction is applicable for de Bruijn based assemblers since it is more prone to corrections. But megahit is a Next generation assembler hence it doesn't use the correction.
+
 - How different do different assemblers perform for the same data?
 
+We used only one assembler and hence cannot answer the question. However, the results can differ based on the algorithms used.
+
+- Can you see any other letter apart from AGTC in your assembly? If so, what are those?
+
+I dont see any more characters but there are possibilities of presence of N in some other assemblers I've seen before.
+
 ## METAQUAST
+MetaQUAST evaluates and compares metagenome assemblies based on alignments to close references. It is based on [QUAST](http://quast.sourceforge.net/quast.html) genome quality assessment tool, but addresses features specific for metagenome datasets:
+Huge species diversity – the tool accepts multiple references and makes multi-genome tables and plots, including Krona charts.
+Commonly unknown species content – the tool automatically detects and downloads reference sequences from NCBI.
+Presence of highly relative genomes – the tool detects chimeric contigs and reports "interspecies misassemblies" in addition to the regular assembly errors types. [source](http://quast.sourceforge.net/metaquast)
+
 -  What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
 
+N50 is the statistical measure that defines the assembly for contiguity. The sequence length of the shortest contig that covers 50% of the whole genome. Same concept goes for N90 measure. These measures assesses how fragmented the assembly is. For metagenomic assembly however the measure of completeness could be considered important over N50.
 
+- How does your assembly compare with the reference assembly? What can have caused the differences?
+
+We don't use a reference to assemble the genomes.
+
+-  Why do you think your assembly is better/worse than the public one?
+
+There is no such public assembly to refer to.
+
+- When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected? Does that mean your assembly is bad? Why?
+
+Metaquast's assessment of the genomes is by comparing the assembly with its own reference list, which primarily contains bacteria & archaea. This excludes eukaryoarchaea & phytoplanktons which can potentially be a part of the assembly. Hence the difference in the number of contigs present to the number that maps back to the reference. There can also be novel organisms that were not reported before. The quality of the assembly is based on the research question and which organisms are being targeted.  
 
 ## METABAT
 
 To solve:
-To think about:
+
 - Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?
+
 The main way that the tool works with is calculating the inter-species distance which can be performed in the following ways. Tetranucleotide frequency is used as sequence composition signatures as different microbial genomes have distinct TNF biases & it is an effective way to distinguish the organisms (calculated using likelihood of inter- and intra-species Euclidean distance). 
 [Reference](https://peerj.com/articles/1165/#p-6)
-![Metabat workflow](https://dfzljdn9uc3pi.cloudfront.net/2015/1165/1/fig-1-2x.jpg)
-- Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins. Do the numbers add up? Is this expected? What does it mean?
-The number of contigs in the bins is lesser than that of the number of contigs in the assembly output. The number of contigs and bins are different because Short contigs will be ignored in bins &/ can’t fit the other contigs. (include the numbers)
+
+![metabat](https://user-images.githubusercontent.com/98012800/169284387-3b965c0f-c77a-4a12-a44f-704f381a55fb.jpg)
+
+
+- Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins. Do the numbers add up? Is this expected? 
+What does it mean?
+
+The number of contigs in the bins( is lesser than that of the number of contigs in the assembly output. The number of contigs and bins are different because Short contigs will be ignored in bins &/ can’t fit the other contigs. (include the numbers)
 
 ## CheckM
 - How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and contamination of your genomes?
+
 CheckM uses prodigal to identify the genes in the sequences. This creates a phylogenetic tree. Then the tool runs an hmmer to find out genes. The results from both of the above steps are compared to measure the completeness. The completeness is an estimate of the fraction of genes that are expected to be there which were actually found. The contamination is based on identifying the number of single copy genes, that should only be there once. Given the sample being  metagenomes, the chances of identifying “contaminations” is high because, the different organisms can be mistaken for contamination. The completeness can be wither overrepresented or underrepresented in case of metagenomes.
+
 - What is the difference between the estimates of “contamination” and “heterogeneity”?
+
 CheckM can distinguish between contamination resulting from the presence of genomic fragments from multiple strains and contamination resulting from the inclusion of genomic fragments from more divergent taxa hence detecting strain heterogeneity. The contamination estimate is the prime driving force for determining the heterogeneity & it can be defined as the number of erogenous/single copy genes. 
+
 - How precise are the taxonomic ID’s you initially got?
+
 The marker lineages show that the metagenome consists of bacteria, archaea & eukaryoarchaea with very limited specifications (for very few organisms (class)) & hence it is not very precise.
+
 - Is it useful to have a rough ID of your assembled genome? Why?
+
 It is useful to have a rough ID for the assembly in order to have an idea of what kind of organisms would be present & the data can be further processed with further attention to detail.  It also helps in curation of the dataset which can be further segregated/ processed for better quality of results.
 ![D1 Checkm Results](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/images/D1_checkm.png)
 ![D3 Checkm](https://github.com/kaayv/Genome_Analysis_1MB462/blob/main/images/D3_checkm.png)
