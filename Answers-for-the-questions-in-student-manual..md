@@ -142,7 +142,9 @@ It is useful to have a rough ID for the assembly in order to have an idea of wha
 
 - What percentage of your reads map back to your contigs? Why do you think that is?
 
-(Insert table) Because it is a metagenomic assembly, it is expected that the reads mapped back is low.
+![image](https://user-images.githubusercontent.com/98012800/169400207-8c2f87a0-982e-4ed7-8723-cf92d57f97e1.png)
+
+ Because it is a metagenomic assembly, it is expected that the reads mapped back is low.
 
 - What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?
 
@@ -215,7 +217,8 @@ The features predicted by the software are the number of contigs, CDs, rRNA, tRN
 
 - How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?
 
-(insert table)
+![prokkafull](https://user-images.githubusercontent.com/98012800/169400319-6f6f201a-84ac-43d7-96ab-98063ef1c552.jpg)
+
 
 - Why is it more difficult to do the functional annotation in eukaryotic genomes?
 
