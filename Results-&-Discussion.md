@@ -129,7 +129,12 @@ The number of mapped genes against the transcriptome is very less, which can be 
 ## Expression studies with HTSEQ
 HTseq is a powerful tool to process High Throughput sequencing data. Here it was used to find out the counts of genes expressed by using the bwa alignment & the gff annotation file from Eggnog mapper.
 
-![image](https://user-images.githubusercontent.com/98012800/169398007-cd1f267a-171d-4ca0-b429-9c979f57b12f.png)
+![Picture1](https://user-images.githubusercontent.com/98012800/169798227-d4e3de72-26f4-4924-ac0c-5a610bff6ea7.png)
+![Picture2](https://user-images.githubusercontent.com/98012800/169798877-aa53584b-33b6-4f0e-b9ce-1e1f5c392217.png)
+
+
+
+
 
 From the image above, we can see that the genes expressed & the counts are very low, for the most part.
 
